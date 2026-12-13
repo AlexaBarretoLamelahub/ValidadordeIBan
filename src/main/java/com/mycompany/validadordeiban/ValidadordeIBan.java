@@ -29,4 +29,53 @@ public class ValidadordeIBan {
         Validador validador = new Validador();
         int respuesta;
 
-   
+           do {
+//==================== 1. Ventana emergente para pedir el IBAN al usuario =================================
+            String iban = JOptionPane.showInputDialog(
+                    null,
+                    "Introduce el número IBAN español a comprobar:",
+                    "Validador de IBAN",
+                    JOptionPane.QUESTION_MESSAGE
+            );
+
+// ================= Si el usuario pulsa "Cancelar" o cierra la ventana (X), se sale del programa ===============
+            if (iban == null) {
+                break;
+            }
+
+//==================== 2. Aqui se comprueba el IBAN y mostramos el resultado en una ventana emergente ====================
+            if (validador.esValido(iban)) {
+                JOptionPane.showMessageDialog( //==== creador de la ventana ===========
+                        null,
+                        "El número IBAN introducido es CORRECTO.",
+                        "Resultado de la validación",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            } else {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "El número IBAN introducido es INCORRECTO.\nRevisa el formato o los dígitos de control.",
+                        "Resultado de la validación",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+
+//================= 3. Ventana con botones Sí / No que le pregunta al usuario si desea continuar ==================
+            respuesta = JOptionPane.showConfirmDialog(
+                    null,
+                    "¿Deseas validar otro número IBAN?",
+                    "Continuar",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.QUESTION_MESSAGE
+            );
+
+        } while (respuesta == JOptionPane.YES_OPTION);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Programa finalizado.",
+                "Validador de IBAN",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+}
