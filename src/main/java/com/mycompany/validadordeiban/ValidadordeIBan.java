@@ -29,7 +29,7 @@ public class ValidadordeIBan {
         Validador validador = new Validador();
         int respuesta;
 
-           do {
+        do {
 //==================== 1. Ventana emergente para pedir el IBAN al usuario =================================
             String iban = JOptionPane.showInputDialog(
                     null,
@@ -72,14 +72,6 @@ public class ValidadordeIBan {
         } while (respuesta == JOptionPane.YES_OPTION);
 
         JOptionPane.showMessageDialog(
-                null,
-                "Programa finalizado.",
-                "Validador de IBAN",
-                JOptionPane.INFORMATION_MESSAGE
-        );
-    }
-}
-       JOptionPane.showMessageDialog(
                 null,
                 "Programa finalizado.",
                 "Validador de IBAN",
