@@ -70,3 +70,54 @@ public class ValidadordeIBan {
             );
 
         } while (respuesta == JOptionPane.YES_OPTION);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Programa finalizado.",
+                "Validador de IBAN",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+}
+
+/**
+ * B) Clase que sera la encargada de comprobar si un código IBAN de España es válido
+ * según el estándar internacional (Módulo 97= ISO7064, que sera la encargada de hacer el calculo matematico
+ * estandar a nivel internacional que se utilizan en los bancos).
+ */
+class Validador {
+
+    /**
+     * Comprueba si el IBAN tiene formato español (ES + 22 dígitos)
+     * y si sus dígitos de control son los correctos.
+     *
+     * @param iban El número IBAN introducido por el usuario.
+     * @return true si el IBAN es válido, false si no lo es.
+     */
+    public boolean esValido(String iban) {
+        if (iban == null) {
+            return false;
+        }
+
+//===================== 1. Quitamos espacios y pasamos a mayúsculas ==============
+        iban = iban.replace(" ", "").toUpperCase();
+
+/*==================== 2. Se Comprueba que se empiece por ES y tenga 22 números detrás
+ * (24 caracteres en total)
+ * ===================================================================================
+ */
+        if (!iban.matches("^ES\\d{22}$")) {
+            return false;
+        }
+
+//================== 3.Pasamos los 4 primeros caracteres (ej. ES91) al final============
+        String reordenado = iban.substring(4) + iban.substring(0, 4);
+
+ //========== 4. Se Sustituye la 'E' por 14 y 'S' por 28 (valores estándar ISO) ==============
+        String numerico = reordenado.replace("E", "14").replace("S", "28");
+
+//=========== 5. Dividimos entre 97; si el resto es 1, el IBAN es válido
+        BigInteger numero = new BigInteger(numerico);
+        return numero.mod(new BigInteger("97")).intValue() == 1;
+    }
+}
